@@ -1,5 +1,6 @@
 import { AMBIENT, hoursBySource, levelsAt, programDates, programWeek } from '../calendar/week.js';
 import { lightPath } from '../optics/beams.js';
+import { depletionForWork } from './depletion.js';
 
 function evaluatePaths(plan, work) {
   const sources = [{ id: AMBIENT, rawLux: plan.ambient, transmission: 1, screens: [] }];
@@ -44,7 +45,8 @@ export function evaluateDose(plan, clock) {
       planned, total, remaining: work.limit - total, daily,
       sources: Array.from(totals, ([id, dose]) => ({ id, dose })),
       instant,
-      lux: instant.reduce((sum, path) => sum + path.lux, 0)
+      lux: instant.reduce((sum, path) => sum + path.lux, 0),
+      depletion: depletionForWork(plan, work)
     };
   });
 }

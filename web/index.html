@@ -36,12 +36,13 @@
     </section>
     <section id="floor-panel" class="panel">
       <div class="panel-header">
-        <div><h2>展厅平面</h2><p>拖动灯位、展品或遮光片端点，在试灯时刻查看照度。</p></div>
+        <div><h2>展厅平面</h2><p>拖动灯位、展品或遮光片端点，在试灯时刻查看照度与光路；点选核对区的耗尽时间会自动切到当刻。</p></div>
         <div class="settings">
           <label>试灯日期<input id="clock-date" type="date" required></label>
           <label>试灯时刻<input id="clock-time" type="time" value="12:00" required></label>
         </div>
       </div>
+      <p id="floor-focus" class="floor-focus" role="status" aria-live="polite"></p>
       <div class="floor-grid">
         <div class="drawing">
           <canvas id="floor" width="860" height="570" aria-label="展厅平面及试灯光路">可使用右侧对象清单和表单编辑平面。</canvas>
@@ -68,7 +69,7 @@
     </section>
     <section id="exposure" class="panel">
       <div class="panel-header">
-        <div><h2>曝光核对</h2><p>累计含既往用量。展开一件展品可定位来源和日期。</p></div>
+        <div><h2>曝光核对</h2><p>累计含既往用量。逐分钟推算额度首次耗尽的撤下时刻（黑场暂停）；点选耗尽时间，可在展厅平面回看当刻灯位与光路。展开一件展品可定位来源和日期。</p></div>
         <span id="risk-summary" role="status"></span>
       </div>
       <div id="report"></div>

@@ -69,6 +69,21 @@ function handleSelection(id) {
   draw(draft, doseRows, selected);
 }
 
+// 点选核对区里的耗尽时刻：把试灯时钟切到该分钟、选中对应展品，
+// 重新试算后平面按当刻规则绘制灯位与光路，并把平面滚动到视野内。
+function handleDepletion(current, dep) {
+  if (!draft || !dep || dep.kind !== 'exhausted' || !dep.clock) return;
+  handleSelection(current.id);
+  date.value = dep.clock.date;
+  time.value = dep.time;
+  const entry = report.querySelector('details.report-entry[data-work="' + current.id + '"]');
+  if (entry) entry.open = true;
+  query('#floor-focus').textContent = '已定位「' + current.label + '」额度耗尽时刻 ' +
+    dep.text + '：平面显示当刻灯位与光路（黑场时段用量暂停）。';
+  enqueue();
+  query('#floor-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 const draw = connectFloor(query('#floor'), handleSelection, moved => {
   if (busy) {
     draw(draft, doseRows, selected);
@@ -146,7 +161,7 @@ function enqueue() {
       doseRows = result.rows;
       valid = true;
       draw(draft, doseRows, selected);
-      showReport(report, riskSummary, draft, doseRows);
+      showReport(report, riskSummary, draft, doseRows, handleDepletion);
       setStatus(dirty ? '草稿已试算，尚未保存。' : '已按保存版核对。');
     } catch (error) {
       if (sequence !== generation) return;
@@ -185,7 +200,10 @@ settings.onsubmit = event => {
   });
 };
 objects.onchange = () => handleSelection(objects.value);
-date.onchange = time.onchange = () => { if (draft && !busy) enqueue(); };
+date.onchange = time.onchange = () => {
+  query('#floor-focus').textContent = '';
+  if (draft && !busy) enqueue();
+};
 
 query('#add-object').onclick = event => {
   const group = event.target.dataset.group;
