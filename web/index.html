@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lightdose · 展期照明</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="brand"><span aria-hidden="true">◉</span> Lightdose</a>
+    <nav aria-label="工作区">
+      <a href="#floor-panel">展厅平面</a><a href="#program">灯路时段</a><a href="#exposure">曝光核对</a>
+    </nav>
+    <div class="actions">
+      <button id="field-tools" type="button">现场工具</button>
+      <button id="reset" type="button">还原草稿</button>
+      <button id="rebase" type="button" hidden>用最新版本对照</button>
+      <button id="save" class="primary" type="button">保存计划</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="plan-title">
+      <div>
+        <p class="eyebrow">展期照明计划 <span id="revision"></span></p>
+        <h1 id="plan-title">加载计划…</h1>
+        <p id="state" role="status"></p>
+      </div>
+      <form id="settings" class="settings">
+        <label>展期起日<input name="start" type="date" required></label>
+        <label>截止日（不含）<input name="end" type="date" required></label>
+        <label>环境光（lx）<input name="ambient" type="number" min="0" max="10000" step="any" required></label>
+        <button>更新展期</button>
+      </form>
+    </section>
+    <section id="floor-panel" class="panel">
+      <div class="panel-header">
+        <div><h2>展厅平面</h2><p>拖动灯位、展品或遮光片端点，在试灯时刻查看照度。</p></div>
+        <div class="settings">
+          <label>试灯日期<input id="clock-date" type="date" required></label>
+          <label>试灯时刻<input id="clock-time" type="time" value="12:00" required></label>
+        </div>
+      </div>
+      <div class="floor-grid">
+        <div class="drawing">
+          <canvas id="floor" width="860" height="570" aria-label="展厅平面及试灯光路">可使用右侧对象清单和表单编辑平面。</canvas>
+          <div class="legend"><span>灯位与灯束</span><span>展品挂点</span><span>遮光片</span></div>
+        </div>
+        <aside class="editor">
+          <label for="objects">平面对象</label>
+          <select id="objects"></select>
+          <form id="object-form"></form>
+          <div id="add-object" class="row-buttons">
+            <button type="button" data-group="lamps">＋灯位</button>
+            <button type="button" data-group="works">＋展品</button>
+            <button type="button" data-group="screens">＋遮光片</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="program" class="panel">
+      <div class="panel-header">
+        <div><h2>灯路时段</h2><p>未排时段的灯路关闭。末段可填 24:00。</p></div>
+        <button id="add-rule" type="button">＋时段</button>
+      </div>
+      <div id="rules"></div>
+    </section>
+    <section id="exposure" class="panel">
+      <div class="panel-header">
+        <div><h2>曝光核对</h2><p>累计含既往用量。展开一件展品可定位来源和日期。</p></div>
+        <span id="risk-summary" role="status"></span>
+      </div>
+      <div id="report"></div>
+    </section>
+  </main>
+  <dialog id="field-tools-dialog" aria-label="现场工具"></dialog>
+</body>
+</html>

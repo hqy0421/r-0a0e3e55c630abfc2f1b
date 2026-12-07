@@ -1,0 +1,119 @@
+{
+  "title": "河岸手稿展",
+  "room": {
+    "width": 12,
+    "height": 8
+  },
+  "period": {
+    "start": "2026-12-07",
+    "end": "2026-12-12"
+  },
+  "ambient": 8,
+  "lamps": [
+    {
+      "id": "wash-east",
+      "label": "西墙洗墙灯",
+      "x": 2,
+      "y": 3,
+      "aim": 0,
+      "angle": 100,
+      "reach": 10,
+      "lux": 100
+    },
+    {
+      "id": "wash-south",
+      "label": "南侧轨道灯",
+      "x": 7,
+      "y": 7,
+      "aim": 270,
+      "angle": 95,
+      "reach": 7,
+      "lux": 70
+    }
+  ],
+  "works": [
+    {
+      "id": "paper",
+      "label": "河岸手稿",
+      "x": 6,
+      "y": 3,
+      "limit": 1800,
+      "prior": 200
+    },
+    {
+      "id": "bronze",
+      "label": "铜舞者",
+      "x": 8,
+      "y": 4,
+      "limit": 10000,
+      "prior": 80
+    },
+    {
+      "id": "vellum",
+      "label": "描金羊皮页",
+      "x": 5,
+      "y": 5,
+      "limit": 3600,
+      "prior": 360
+    }
+  ],
+  "screens": [
+    {
+      "id": "screen-west",
+      "label": "西墙遮光片",
+      "a": {
+        "x": 4,
+        "y": 2.4
+      },
+      "b": {
+        "x": 4,
+        "y": 3.7
+      },
+      "transmission": 0.4
+    }
+  ],
+  "rules": [
+    {
+      "id": "ambient-open",
+      "target": "ambient",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": 600,
+      "end": 960,
+      "level": 1
+    },
+    {
+      "id": "east-open",
+      "target": "wash-east",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": 600,
+      "end": 960,
+      "level": 1
+    },
+    {
+      "id": "south-noon",
+      "target": "wash-south",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": 720,
+      "end": 840,
+      "level": 0.5
+    }
+  ]
+}
